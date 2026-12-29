@@ -132,8 +132,8 @@ static void sabre_config_write(void *opaque, hwaddr addr,
             unsigned int ino = (addr & 0x3f) >> 3;
             s->pci_irq_map[ino] &= PBM_PCI_IMR_MASK;
             s->pci_irq_map[ino] |= val & ~PBM_PCI_IMR_MASK;
-            if ((s->irq_request == ino) && !(val & ~PBM_PCI_IMR_MASK)) {
-                sabre_clear_request(s, ino);
+            if ((s->irq_request / 4 == ino) && !(val & ~PBM_PCI_IMR_MASK)) {
+                sabre_clear_request(s, s->irq_request);
             }
             sabre_check_irqs(s);
         }
